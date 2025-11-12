@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit & Math Converter</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
+    padding: 20px;
+    margin: 0;
+    color: #333;
+  }
+
+  h1 {
+    text-align: center;
+    color: #0b3d91;
+    margin-bottom: 20px;
+  }
+
+  .converter {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+  }
+
+  input[type="number"], input[type="text"], select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0b3d91;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #0950c2;
+  }
+
+  #result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    color: #0b3d91;
+  }
+
+  .ad-placeholder {
+    background: #e0e0e0;
+    text-align: center;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+    color: #555;
+    font-style: italic;
+  }
+
+  @media (max-width: 450px) {
+    .converter {
+      padding: 15px;
+    }
+
+    input, select, button {
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    #result {
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Unit & Math Converter</h1>
+
+<div class="converter">
+  <label>Enter Value:</label>
+  <input type="number" id="valueInput" placeholder="Enter number">
+
+  <label>Select Conversion Type:</label>
+  <select id="conversionType">
+    <option value="length">Length (m ↔ km ↔ miles)</option>
+    <option value="weight">Weight (kg ↔ lbs)</option>
+    <option value="temperature">Temperature (°C ↔ °F)</option>
+    <option value="simpleMath">Simple Calculator</option>
+  </select>
+
+  <label>For Simple Math (Optional):</label>
+  <input type="text" id="mathInput" placeholder="Example: 5+7*2">
+
+  <button id="convertBtn">Convert / Calculate</button>
+
+  <div id="result"></div>
+
+  <!-- Ad placeholder -->
+  <div class="ad-placeholder">Your Ad Here</div>
+</div>
+
+<script>
+const valueInput = document.getElementById('valueInput');
+const conversionType = document.getElementById('conversionType');
+const mathInput = document.getElementById('mathInput');
+const resultDiv = document.getElementById('result');
+const convertBtn = document.getElementById('convertBtn');
+
+convertBtn.addEventListener('click', () => {
+  const value = parseFloat(valueInput.value);
+  const type = conversionType.value;
+  let result = '';
+
+  if (type === 'length') {
+    result = `${value} meters = ${(value/1000).toFixed(3)} km | ${(value*3.28084).toFixed(3)} ft | ${(value*0.000621371).toFixed(3)} miles`;
+  } else if (type === 'weight') {
+    result = `${value} kg = ${(value*2.20462).toFixed(2)} lbs | ${(value*1000).toFixed(2)} g`;
+  } else if (type === 'temperature') {
+    const c = value;
+    const f = (c*9/5 + 32).toFixed(2);
+    const k = (c+273.15).toFixed(2);
+    result = `${c}°C = ${f}°F | ${k} K`;
+  } else if (type === 'simpleMath') {
+    try {
+      result = `Result: ${eval(mathInput.value)}`;
+    } catch {
+      result = 'Invalid math expression!';
+    }
+  }
+
+  resultDiv.textContent = result;
+});
+</script>
+
+</body>
+</html>
